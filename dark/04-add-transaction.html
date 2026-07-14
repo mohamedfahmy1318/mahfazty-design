@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>إضافة معاملة — محفظتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --teal-50:#E1F5EE; --teal-100:#9FE1CB; --teal-200:#5DCAA5; --teal-400:#1D9E75; --teal-600:#5DCAA5; --teal-800:#085041; --teal-900:#04342C; --teal-tint:#04342C;
+  --coral-50:#4A1B0C; --coral-200:#F0997B; --coral-400:#F0997B; --coral-600:#F0997B;
+  --amber-50:#633806; --amber-400:#EF9F27; --amber-600:#FAC775;
+  --purple-50:#3C3489; --purple-400:#7F77DD; --purple-600:#CECBF6;
+  --blue-50:#0C447C; --blue-600:#B5D4F4;
+  --ink:#F1EFE9; --ink-2:#B3B1A8; --ink-3:#8A887F; --ink-4:#4E4D47;
+  --line:#34332E; --paper:#1D1D1B; --paper-2:#262624; --chip:#2E2E2B;
+}
+*{box-sizing:border-box;}
+body{margin:0; font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; background:#151513; color:var(--ink); line-height:1.6;}
+.wrap{max-width:1240px; margin:0 auto; padding:40px 24px 80px;}
+header.page h1{font-size:28px; font-weight:500; margin:0;}
+header.page p{color:var(--ink-2); font-size:14px; margin:6px 0 0; max-width:640px;}
+h2.sec{font-size:19px; font-weight:500; margin:48px 0 16px; padding-top:24px; border-top:1px solid var(--line);}
+.tokens{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px;}
+.tok{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px;}
+.tok h3{margin:0 0 10px; font-size:13px; font-weight:500; color:var(--ink-2);}
+.sw{display:flex; align-items:center; gap:10px; padding:4px 0; font-size:12px;}
+.sw i{width:26px; height:26px; border-radius:8px; display:inline-block; border:1px solid rgba(255,255,255,.08);}
+.sw code{font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-3); margin-inline-start:auto;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(372px,1fr)); gap:36px; margin-top:8px;}
+.shot h3{font-size:15px; font-weight:500; margin:0 0 4px;}
+.shot p.note{font-size:12px; color:var(--ink-2); margin:0 0 12px; min-height:36px;}
+.phone{width:340px; background:var(--paper); border:1px solid var(--line); border-radius:24px; overflow:hidden; position:relative; margin:0 auto;}
+.topbar{display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px;}
+.topbar .ttl{font-size:15px; font-weight:500;}
+.topbar .icons{display:flex; gap:14px; color:var(--ink-2); font-size:18px;}
+.seg{margin:0 16px 12px; display:flex; background:var(--chip); border-radius:10px; padding:3px;}
+.seg span{flex:1; text-align:center; padding:6px 0; font-size:12px; color:var(--ink-3);}
+.seg .on{font-weight:500; color:var(--teal-600); background:#3A3A36; border-radius:8px;}
+.tx{display:flex; align-items:center; padding:8px 16px; gap:12px;}
+.ic{width:36px; height:36px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;}
+.ic.s{width:34px; height:34px; border-radius:10px; font-size:17px;}
+.tx .txt{flex:1; min-width:0;}
+.t1{margin:0; font-size:13.5px; color:var(--ink);}
+.t2{margin:1px 0 0; font-size:11px; color:var(--ink-3);}
+.amt-e{color:var(--coral-400); font-weight:500; font-size:14px;}
+.amt-i{color:var(--teal-400); font-weight:500; font-size:14px;}
+.dh{display:flex; align-items:center; justify-content:space-between; padding:6px 16px;}
+.dh .d{font-size:12px; font-weight:500; color:var(--ink-2);}
+.nav{display:flex; border-top:1px solid var(--line); padding:8px 0 12px; margin-top:auto;}
+.nav>div{flex:1; text-align:center; color:var(--ink-3);}
+.nav i{font-size:20px;}
+.nav p{margin:2px 0 0; font-size:10px;}
+.nav .on{color:var(--teal-600);}
+.nav .on p{font-weight:500;}
+.fab{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); width:52px; height:52px; border-radius:50%; background:var(--teal-400); display:flex; align-items:center; justify-content:center; border:4px solid var(--paper); color:var(--teal-50); font-size:24px;}
+.bar{flex:1; height:5px; border-radius:3px; background:var(--chip); overflow:hidden;}
+.bar b{display:block; height:100%; border-radius:3px;}
+.card-dark{margin:0 16px; background:var(--teal-800); border-radius:16px; padding:16px;}
+.h-sec{margin:0 16px 6px; font-size:12px; color:var(--ink-2);}
+.boxlist{margin:0 16px 12px; background:var(--paper); border:1px solid var(--line); border-radius:12px;}
+.boxlist .r{display:flex; align-items:center; gap:12px; padding:11px 12px; border-bottom:1px solid var(--line); font-size:13px;}
+.boxlist .r:last-child{border-bottom:none;}
+.boxlist .r i.ti{font-size:18px; color:var(--teal-600);}
+.boxlist .r .lbl{flex:1; color:var(--ink);}
+.boxlist .r .val{font-size:12px; color:var(--ink-3);}
+.tog{width:36px; height:20px; border-radius:10px; position:relative; display:inline-block; flex-shrink:0;}
+.tog b{position:absolute; top:2px; width:16px; height:16px; border-radius:50%;}
+.tog.on{background:var(--teal-400);} .tog.on b{left:2px; background:#E1F5EE;}
+.tog.off{background:var(--chip);} .tog.off b{right:2px; background:var(--paper); border:1px solid var(--line);}
+.badge{font-size:10px; font-weight:500; padding:1px 7px; border-radius:8px;}
+.keys{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.keys span{text-align:center; padding:11px 0; font-size:18px; font-weight:500; color:var(--ink); background:#32322E; border-radius:10px;}
+.type-row{display:flex; align-items:baseline; gap:16px; padding:6px 0; border-bottom:1px dashed var(--line);}
+.type-row code{font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-3); min-width:160px;}
+
+body{margin:0;background:#1D1D1B;display:flex;justify-content:center;padding:0;}
+.phone{width:390px;min-height:844px;border:none;border-radius:0;margin:0;display:flex;flex-direction:column;}
+.nav{margin-top:auto;}
+</style>
+</head>
+<body>
+<div class="phone">
+    <div class="topbar"><span class="ttl">إضافة معاملة</span><i class="ti ti-x" style="font-size:18px;color:var(--ink-2)"></i></div>
+    <div class="seg" style="margin-bottom:14px;"><span class="on" style="color:var(--coral-600);background:var(--coral-50)">مصروف</span><span>دخل</span><span>تحويل</span></div>
+    <div style="text-align:center;padding:4px 16px 14px;">
+      <p style="margin:0;font-size:12px;color:var(--ink-3)">المبلغ</p>
+      <p style="margin:4px 0 0;font-size:34px;font-weight:500;color:var(--coral-400)">185 <span style="font-size:16px;color:var(--ink-3)">ج.م</span></p>
+    </div>
+    <div style="padding:0 16px 12px;">
+      <p style="margin:0 0 8px;font-size:12px;color:var(--ink-2)">التصنيف</p>
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1;text-align:center;padding:8px 0;border-radius:12px;background:var(--coral-50);border:1px solid var(--coral-400);"><i class="ti ti-tools-kitchen-2" style="font-size:18px;color:var(--coral-600)"></i><p style="margin:2px 0 0;font-size:10px;font-weight:500;color:var(--coral-600)">طعام</p></div>
+        <div style="flex:1;text-align:center;padding:8px 0;border-radius:12px;background:var(--paper-2);"><i class="ti ti-car" style="font-size:18px;color:var(--ink-2)"></i><p style="margin:2px 0 0;font-size:10px;color:var(--ink-2)">مواصلات</p></div>
+        <div style="flex:1;text-align:center;padding:8px 0;border-radius:12px;background:var(--paper-2);"><i class="ti ti-shopping-cart" style="font-size:18px;color:var(--ink-2)"></i><p style="margin:2px 0 0;font-size:10px;color:var(--ink-2)">البيت</p></div>
+        <div style="flex:1;text-align:center;padding:8px 0;border-radius:12px;background:var(--paper-2);"><i class="ti ti-heart" style="font-size:18px;color:var(--ink-2)"></i><p style="margin:2px 0 0;font-size:10px;color:var(--ink-2)">صحة</p></div>
+        <div style="flex:1;text-align:center;padding:8px 0;border-radius:12px;background:var(--paper-2);"><i class="ti ti-dots" style="font-size:18px;color:var(--ink-2)"></i><p style="margin:2px 0 0;font-size:10px;color:var(--ink-2)">المزيد</p></div>
+      </div>
+    </div>
+    <div style="margin:0 16px;border-top:1px solid var(--line);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);"><span style="font-size:13px;color:var(--ink-2)"><i class="ti ti-calendar" style="font-size:16px;vertical-align:-2px;margin-left:6px;"></i>التاريخ</span><span class="badge" style="font-size:12px;color:var(--teal-600);background:var(--teal-tint);padding:3px 10px;">النهارده · 12 يوليو</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);"><span style="font-size:13px;color:var(--ink-2)"><i class="ti ti-wallet" style="font-size:16px;vertical-align:-2px;margin-left:6px;"></i>الحساب</span><span style="font-size:13px;">كاش <i class="ti ti-chevron-left" style="font-size:14px;color:var(--ink-3);vertical-align:-2px;"></i></span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;"><span style="font-size:13px;color:var(--ink-2)"><i class="ti ti-note" style="font-size:16px;vertical-align:-2px;margin-left:6px;"></i>ملاحظة</span><span style="font-size:13px;color:var(--ink-3)">غدا مع الفريق</span></div>
+    </div>
+    <div style="background:var(--paper-2);padding:10px 16px 14px;margin-top:auto;">
+      <div class="keys">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span style="color:var(--ink-2)">.</span><span>0</span><span><i class="ti ti-backspace" style="font-size:20px;color:var(--ink-2)"></i></span>
+      </div>
+      <div style="margin-top:10px;text-align:center;padding:12px 0;border-radius:12px;background:var(--teal-400);font-size:15px;font-weight:500;color:var(--teal-50);">حفظ المعاملة</div>
+    </div>
+  </div>
+<script>
+(function(){
+  var cal=document.getElementById('cal');
+  if(!cal) return;
+  var exp=[2,4,5,8,10,11,12,15,20,24,28], inc=[10,25], html='';
+  for(var b=0;b<4;b++) html+='<span style="padding:8px 0;font-size:12px;color:var(--ink-4);">'+(27+b)+'</span>';
+  for(var d=1;d<=31;d++){
+    var dots='';
+    if(exp.indexOf(d)>-1) dots+='<span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#D85A30;margin:0 1px;"></span>';
+    if(inc.indexOf(d)>-1) dots+='<span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#1D9E75;margin:0 1px;"></span>';
+    if(d===12){ html+='<span style="padding:4px 0;"><span style="display:inline-flex;width:26px;height:26px;border-radius:50%;background:#1D9E75;color:#E1F5EE;font-size:12px;font-weight:500;align-items:center;justify-content:center;">12</span><span style="display:block;height:6px;line-height:6px;">'+dots+'</span></span>'; }
+    else { html+='<span style="padding:8px 0 0;font-size:12px;color:var(--ink);">'+d+'<span style="display:block;height:6px;line-height:6px;">'+dots+'</span></span>'; }
+  }
+  cal.innerHTML=html;
+})();
+</script>
+</body>
+</html>
